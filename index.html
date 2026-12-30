@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>สารไทยผจญภัย</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap');
+    :root { --ink:#172035; --cream:#fffaf0; --yellow:#ffc84a; --red:#ef5b5b; --green:#2bb673; --blue:#3d86e7; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:'Sarabun',sans-serif; color:var(--ink); background:#f7efd9; overflow-x:hidden; }
+    button { font:inherit; }
+    .app { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; position:relative; }
+    .sky { position:absolute; inset:0 0 auto; height:46%; background:linear-gradient(180deg,#83c8ef 0%,#bfe4f3 68%,#eff6df 100%); z-index:-2; }
+    .cloud { position:absolute; width:130px; height:28px; border-radius:30px; background:rgba(255,255,255,.78); filter:blur(.2px); }
+    .cloud:before,.cloud:after { content:""; position:absolute; border-radius:50%; background:inherit; }
+    .cloud:before { width:58px;height:58px;left:20px;bottom:4px }.cloud:after{width:42px;height:42px;right:18px;bottom:1px}
+    .c1{top:80px;left:-30px}.c2{top:145px;right:-35px;transform:scale(.75)}
+    .hill { position:absolute; z-index:-1; left:-8%; right:-8%; bottom:17%; height:31%; background:#70b85c; border-radius:50% 50% 0 0 / 38% 38% 0 0; }
+    .hill.back { bottom:24%; height:26%; background:#97c877; transform:rotate(-2deg); }
+    header { height:74px; display:flex; align-items:center; justify-content:space-between; padding:10px 5vw; background:rgba(255,255,255,.92); border-bottom:4px solid rgba(25,46,72,.08); box-shadow:0 5px 18px rgba(43,67,73,.08); }
+    .brand { display:flex; align-items:center; gap:10px; font-family:'Kanit',sans-serif; font-weight:700; font-size:20px; }
+    .logo { width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid #fff;box-shadow:0 3px 0 #dea33b;font-size:27px; }
+    .stats { display:flex; gap:8px; }.stat { min-width:92px; height:44px; display:flex; align-items:center; justify-content:center; gap:7px; border-radius:15px; background:#f1f5f7; font-weight:700; }
+    .stat.score { background:#fff4cf }.heart { color:var(--red); letter-spacing:-2px; }
+    main { width:min(1040px,92vw); margin:auto; display:grid; align-content:center; min-height:0; padding:18px 0 26px; }
+    .screen { display:none; }.screen.active { display:block; }
+    .home { text-align:center; }.eyebrow { display:inline-block; background:#fff;border:2px solid #dbe8d7;border-radius:999px;padding:7px 16px;font-weight:700;color:#60815b;margin-bottom:12px; }
+    .hero { font-family:'Kanit',sans-serif; font-size:clamp(42px,7vw,78px); line-height:.95; margin:8px 0 10px; text-shadow:0 5px 0 rgba(255,255,255,.9); }
+    .hero span { color:#ed6953 }.hero-sub { font-size:clamp(18px,2vw,25px); font-weight:600; margin:0 0 22px; }
+    .mascot-row { height:230px; display:flex; align-items:center; justify-content:center; position:relative; }
+    .mascot { width:190px; height:190px; border-radius:50%; background:#fff8dc; border:8px solid #fff; box-shadow:0 10px 0 #6a9f55,0 18px 30px rgba(71,106,76,.18); position:relative; display:grid; place-items:center; font-size:110px; animation:bob 2.5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform:translateY(-9px) rotate(2deg) } }
+    .start-btn { border:0; border-radius:18px; background:var(--yellow); color:#513a12; height:62px; min-width:260px; padding:0 28px; font-family:'Kanit';font-size:22px;font-weight:700;box-shadow:0 7px 0 #d99c2d,0 12px 20px rgba(97,70,30,.15); cursor:pointer; transition:.15s; }
+    .start-btn:hover { transform:translateY(-2px); }.start-btn:active { transform:translateY(5px);box-shadow:0 2px 0 #d99c2d }
+    .topics { display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px }.topic { background:rgba(255,255,255,.82);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px }
+    .quiz-card { max-width:880px; margin:auto; background:var(--cream); border:5px solid #fff; border-radius:28px; box-shadow:0 14px 0 rgba(89,128,89,.15),0 20px 35px rgba(71,106,76,.13); overflow:hidden; }
+    .progress-wrap { height:11px;background:#e9eddd }.progress { height:100%;width:10%;background:var(--green);transition:.35s }
+    .quiz-body { padding:24px clamp(18px,4vw,42px) 30px; }
+    .meta { display:flex;justify-content:space-between;align-items:center;margin-bottom:12px }.category { background:#e8f4e4;color:#4d8152;border-radius:999px;padding:6px 13px;font-weight:700 }.qnum { color:#7d8375;font-weight:700 }
+    .question { font-family:'Kanit';font-size:clamp(23px,3.4vw,36px);line-height:1.35;margin:7px 0 20px;text-align:center;min-height:82px;display:grid;place-items:center }
+    .answers { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .answer { min-height:68px;border:3px solid #dde5d5;border-radius:16px;background:white;padding:10px 14px;text-align:left;font-size:clamp(16px,2vw,19px);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:11px;transition:.15s }
+    .answer:hover:not(:disabled) { border-color:#86b68c;transform:translateY(-2px) }.letter { flex:0 0 38px;height:38px;border-radius:50%;background:#edf2ea;display:grid;place-items:center;color:#62735f }.answer.correct{background:#daf6df;border-color:var(--green);color:#237849}.answer.correct .letter{background:var(--green);color:white}.answer.wrong{background:#ffe1df;border-color:var(--red);color:#9b3e3e}.answer.wrong .letter{background:var(--red);color:white}.answer:disabled{cursor:default}
+    .feedback { height:44px;text-align:center;font-family:'Kanit';font-size:18px;font-weight:700;margin-top:10px;color:#78816e }.feedback.good{color:#238653}.feedback.bad{color:#cf5353}
+    .result { max-width:620px;margin:auto;text-align:center;background:rgba(255,250,240,.96);border:6px solid #fff;border-radius:28px;padding:28px;box-shadow:0 14px 0 rgba(89,128,89,.15) }.result-icon{font-size:82px}.result h2{font-family:'Kanit';font-size:42px;margin:4px 0}.result p{font-size:20px}.result-score{font-size:64px;font-family:'Kanit';font-weight:700;color:#ed6953;line-height:1}.again{margin-top:18px}
+    footer { text-align:center;font-size:13px;color:#73806e;padding:10px 10px 16px; }
+    @media(max-width:650px){ header{height:64px;padding:7px 12px}.brand{font-size:16px}.logo{width:42px;height:42px;font-size:23px}.stat{min-width:70px;height:39px;font-size:14px}.heart{display:none}.mascot-row{height:170px}.mascot{width:150px;height:150px;font-size:86px}.quiz-card{border-radius:20px}.quiz-body{padding:14px 12px 18px}.question{min-height:92px;margin:4px 0 12px}.answers{grid-template-columns:1fr;gap:8px}.answer{min-height:58px}.feedback{height:38px}.topic:nth-child(n+4){display:none}.hero{font-size:46px}.hero-sub{margin-bottom:14px}.start-btn{height:58px}.hill{bottom:12%}.c1{top:65px}.stat.score span:last-child{display:none} }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="sky"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="hill back"></div><div class="hill"></div>
+  <header>
+    <div class="brand"><div class="logo">ก</div><span>สารไทยผจญภัย</span></div>
+    <div class="stats"><div class="stat score"><span>⭐</span><span id="score">0</span><span>แต้ม</span></div><div class="stat"><span class="heart" id="hearts">♥ ♥ ♥</span></div></div>
+  </header>
+  <main>
+    <section class="screen active home" id="home">
+      <div class="eyebrow">ภารกิจรู้คิด • สนุก • ท้าทาย</div>
+      <h1 class="hero">รู้แล้ว<span>เก่ง</span><br>ไปด้วยกัน</h1>
+      <p class="hero-sub">ตอบคำถามสาระไทย ตะลุยด่านพิชิตคะแนน!</p>
+      <div class="mascot-row"><div class="mascot">🐵</div></div>
+      <button class="start-btn" id="start">เริ่มผจญภัย ▶</button>
+      <div class="topics"><span class="topic">🌿 พืชและสัตว์</span><span class="topic">🏛️ ประวัติศาสตร์</span><span class="topic">🗺️ ภูมิศาสตร์</span><span class="topic">👥 สังคม</span><span class="topic">⚖️ หน้าที่พลเมือง</span></div>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="quiz-card">
+        <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+        <div class="quiz-body">
+          <div class="meta"><span class="category" id="category">สาระภูมิศาสตร์</span><span class="qnum" id="qnum">ข้อ 1 / 10</span></div>
+          <h2 class="question" id="question">คำถาม</h2>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="result">
+      <div class="result">
+        <div class="result-icon" id="resultIcon">🏆</div><h2 id="resultTitle">ภารกิจสำเร็จ!</h2>
+        <div class="result-score" id="finalScore">0</div><p id="resultText">คะแนน</p>
+        <button class="start-btn again" id="again">เล่นอีกครั้ง ↻</button>
+      </div>
+    </section>
+  </main>
+  <footer>• เรียนรู้สาระไทยผ่านเกม •</footer>
+</div>
+<script>
+const questions=[
+ {cat:'พืชและสัตว์',q:'สัตว์ชนิดใดเป็นสัตว์เลี้ยงลูกด้วยนม?',a:['ปลาทอง','ช้าง','ไก่','จระเข้'],c:1},
+ {cat:'ภูมิศาสตร์',q:'แม่น้ำสายใดเป็นแม่น้ำสายหลักของประเทศไทย?',a:['แม่น้ำโขง','แม่น้ำเจ้าพระยา','แม่น้ำแคว','แม่น้ำปิง'],c:1},
+ {cat:'ประวัติศาสตร์',q:'กรุงรัตนโกสินทร์เป็นราชธานีเริ่มตั้งแต่รัชสมัยใด?',a:['รัชกาลที่ 1','รัชกาลที่ 5','รัชกาลที่ 9','สมเด็จพระนเรศวร'],c:0},
+ {cat:'สังคม',q:'กิจกรรมใดช่วยดูแลรักษาสิ่งแวดล้อม?',a:['ทิ้งขยะลงแม่น้ำ','เผาขยะ','ปลูกต้นไม้','ตัดไม้ในป่า'],c:2},
+ {cat:'พืชและสัตว์',q:'ส่วนใดของพืชทำหน้าที่ดูดน้ำและแร่ธาตุ?',a:['ดอก','ใบ','ราก','ผล'],c:2},
+ {cat:'หน้าที่พลเมือง',q:'การปฏิบัติตามกฎหมายเป็นสิ่งสำคัญเพราะเหตุใด?',a:['เพื่อให้สังคมสงบสุข','เพื่อได้เงินรางวัล','เพื่อไม่ต้องทำงาน','เพื่อได้เป็นหัวหน้า'],c:0},
+ {cat:'ภูมิศาสตร์',q:'ประเทศไทยอยู่ในภูมิภาคใด?',a:['ยุโรป','เอเชียตะวันออกเฉียงใต้','แอฟริกา','อเมริกาใต้'],c:1},
+ {cat:'ประวัติศาสตร์',q:'พระพุทธศาสนามีวันสำคัญที่เรียกว่า “วันวิสาขบูชา” เกี่ยวกับอะไร?',a:['วันเกิด วันตรัสรู้ และวันปรินิพพาน','วันสงกรานต์','วันลอยกระทง','วันอาสาฬหบูชา'],c:0},
+ {cat:'สังคม',q:'ครอบครัวควรมีวิธีการอย่างไร?',a:['ช่วยเหลือกัน','แยกย้ายคนละงาน','ทะเลาะกัน','ไม่พูดคุยกัน'],c:0},
+ {cat:'พืชและสัตว์',q:'สัตว์ใดพัฒนาจากตัวอ่อนก่อนเป็นตัวเต็มวัย?',a:['แมลง','ช้าง','วัว','ม้า'],c:0}
+];
+let index=0,score=0,lives=3,locked=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function start(){index=0;score=0;lives=3;locked=false;$('score').textContent=0;$('hearts').textContent='♥ ♥ ♥';show('quiz');render()}
+function render(){locked=false;const q=questions[index];$('category').textContent=q.cat;$('qnum').textContent=`ข้อ ${index+1} / ${questions.length}`;$('progress').style.width=`${((index+1)/questions.length)*100}%`;$('question').textContent=q.q;$('feedback').textContent='';$('feedback').className='feedback';const box=$('answers');box.innerHTML='';q.a.forEach((text,i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="letter">${'กขคง'[i]}</span><span>${text}</span>`;b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function answer(i,btn){if(locked)return;locked=true;const q=questions[index],buttons=[...document.querySelectorAll('.answer')];buttons.forEach(b=>b.disabled=true);if(i===q.c){btn.classList.add('correct');score+=10;$('score').textContent=score;$('feedback').textContent='เก่งมาก! ตอบถูกต้อง ✨';$('feedback').className='feedback good'}else{btn.classList.add('wrong');buttons[q.c].classList.add('correct');lives--;$('hearts').textContent=lives? '♥ '.repeat(lives).trim(): '—';$('feedback').textContent='ไม่เป็นไร ลองดูคำตอบที่ถูกนะ';$('feedback').className='feedback bad'}setTimeout(()=>{index++;if(index>=questions.length||lives===0)finish();else render()},1050)}
+function finish(){show('result');$('finalScore').textContent=score+' / 100';if(score>=80){$('resultIcon').textContent='🏆';$('resultTitle').textContent='ยอดเยี่ยมมาก!'}else if(score>=50){$('resultIcon').textContent='🌟';$('resultTitle').textContent='ทำได้ดี!'}else{$('resultIcon').textContent='🌱';$('resultTitle').textContent='พยายามอีกนิด!'}$('resultText').textContent=`ตอบถูก ${score/10} จาก ${questions.length} ข้อ`}
+$('start').onclick=start;$('again').onclick=start;
+</script>
+</body>
+</html>

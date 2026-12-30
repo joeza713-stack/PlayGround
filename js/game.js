@@ -68,7 +68,10 @@ const DISH_UNLOCK_MILESTONES = {
   katsuCurry: 4, gyoza: 2, udon: 3, okonomiyaki: 4, takoyaki: 3, dorayaki: 5,
   croissant: 1, croque: 1, quiche: 2, ratatouille: 3, steakFrites: 4,
   cremeBrulee: 3, macarons: 5, vinRouge: 2, cafeAuLait: 4,
-  soupeOignon: 2, boeufBourguignon: 5, confitCanard: 5, saladeNicoise: 3, tarteTatin: 4, eclair: 3
+  soupeOignon: 2, boeufBourguignon: 5, confitCanard: 5, saladeNicoise: 3, tarteTatin: 4, eclair: 3,
+  padThai: 1, tomYum: 1, greenCurry: 2, somTam: 2, satay: 2,
+  mangoStickyRice: 3, thaiTea: 1, massaman: 4, springRolls: 2, larb: 3,
+  kaoPad: 3, coconutSoup: 2, bananaRoti: 4, lycheeDrink: 2, todMunPla: 5
 };
 
 function fullDefaultUnlockedDishes(styleId = DEFAULT_RESTAURANT_STYLE) {

@@ -81,6 +81,21 @@ const RESTAURANT_STYLES = [
       bg1: '#1b2333', bg2: '#0d1119', accent: '#c9a24a', title: '#fff4dd',
       sub: '#e8cf9a', subtitle: 'C U I S I N E   F R A N Ç A I S E'
     }
+  },
+  {
+    id: 'thai', name: 'Casa Tailandesa', short: 'Tailandesa', icon: '🪷', cuisine: 'thai',
+    tagline: 'Sabor, lotus e arte tailandesa',
+    desc: 'Aroma de especiarias, madeira escura, telha vermelha e detalhes inspirados em templos e jardins de lótus.',
+    floor: 'thai',
+    palette: {
+      wall: '#eadbb7', wallWarm: '#c9ae77', trim: '#7c2f22', wood: '#8d4a2f',
+      woodDark: '#4a281d', woodLight: '#c68a43', marble: '#eee3bd', seat: '#b23a2e',
+      fabric: '#d9b85b', terracotta: '#b64b32', brass: '#d5a83f'
+    },
+    sign: {
+      bg1: '#5b1718', bg2: '#24100c', accent: '#d6ad4b', title: '#fff1bd',
+      sub: '#ecc66d', subtitle: 'C U I S I N A   T A I L A N D E S A'
+    }
   }
 ];
 const DEFAULT_RESTAURANT_STYLE = 'classic';
@@ -173,7 +188,23 @@ const DISHES = [
   { id: 'confitCanard', name: 'Confit de canard', icon: '🍗', price: 39, time: 8.6, station: 'grill', cuisine: 'french' },
   { id: 'saladeNicoise', name: 'Salade niçoise', icon: '🥗', price: 26, time: 5.4, station: 'prep', cuisine: 'french' },
   { id: 'tarteTatin', name: 'Tarte Tatin', icon: '🥧', price: 22, time: 4.6, station: 'dessert', cuisine: 'french' },
-  { id: 'eclair', name: 'Éclair au chocolat', icon: '🍫', price: 18, time: 3.8, station: 'dessert', cuisine: 'french' }
+  { id: 'eclair', name: 'Éclair au chocolat', icon: '🍫', price: 18, time: 3.8, station: 'dessert', cuisine: 'french' },
+  // Typical Thai recipes. They only appear on the menu of a Thai house.
+  { id: 'padThai', name: 'Pad thai', icon: '🍜', price: 28, time: 7.0, station: 'grill', cuisine: 'thai' },
+  { id: 'tomYum', name: 'Tom yum', icon: '🍲', price: 26, time: 6.6, station: 'oven', cuisine: 'thai' },
+  { id: 'greenCurry', name: 'Curry verde', icon: '🍛', price: 32, time: 8.0, station: 'grill', cuisine: 'thai' },
+  { id: 'somTam', name: 'Som tam', icon: '🥗', price: 18, time: 4.2, station: 'prep', cuisine: 'thai' },
+  { id: 'satay', name: 'Satay de frango', icon: '🍢', price: 24, time: 5.8, station: 'grill', cuisine: 'thai' },
+  { id: 'mangoStickyRice', name: 'Mango sticky rice', icon: '🥭', price: 19, time: 4.6, station: 'dessert', cuisine: 'thai' },
+  { id: 'thaiTea', name: 'Chá tailandês', icon: '🧋', price: 13, time: 3.0, station: 'bar', cuisine: 'thai' },
+  { id: 'massaman', name: 'Massaman curry', icon: '🍛', price: 35, time: 8.8, station: 'oven', cuisine: 'thai' },
+  { id: 'springRolls', name: 'Rolinhos tailandeses', icon: '🥟', price: 20, time: 5.0, station: 'grill', cuisine: 'thai' },
+  { id: 'larb', name: 'Larb picante', icon: '🥬', price: 23, time: 5.4, station: 'prep', cuisine: 'thai' },
+  { id: 'kaoPad', name: 'Khao pad', icon: '🍚', price: 21, time: 5.6, station: 'grill', cuisine: 'thai' },
+  { id: 'coconutSoup', name: 'Sopa de coco', icon: '🥥', price: 17, time: 4.4, station: 'oven', cuisine: 'thai' },
+  { id: 'bananaRoti', name: 'Roti de banana', icon: '🫓', price: 16, time: 4.0, station: 'dessert', cuisine: 'thai' },
+  { id: 'lycheeDrink', name: 'Drink de lichia', icon: '🍹', price: 15, time: 3.2, station: 'bar', cuisine: 'thai' },
+  { id: 'todMunPla', name: 'Tod mun pla', icon: '🐟', price: 25, time: 6.2, station: 'grill', cuisine: 'thai' }
 ];
 const DISH_BY_ID = Object.fromEntries(DISHES.map((d) => [d.id, d]));
 const dishesForStyle = (styleId) => {
@@ -276,6 +307,21 @@ const BUILD_ITEMS = {
     desc: 'Toldo listrado azul e creme que transporta o salão para Paris.', tag: '+charme', rep: 1.5,
     zone: 'decor', style: 'french'
   },
+  lotusPond: {
+    id: 'lotusPond', name: 'Lagoa de lótus', icon: '🪷', cost: 520, cat: 'decor',
+    desc: 'Uma lagoa ornamental com flores de lótus inspirada em jardins tailandeses.', tag: '+charme', rep: 1.9,
+    zone: 'decor', style: 'thai'
+  },
+  thaiLantern: {
+    id: 'thaiLantern', name: 'Lanterna tailandesa', icon: '🏮', cost: 180, cat: 'decor',
+    desc: 'Lanterna dourada com padrões festivos para iluminar o salão.', tag: '+charme', rep: 1.2,
+    zone: 'decor', style: 'thai'
+  },
+  templeMask: {
+    id: 'templeMask', name: 'Máscara de templo', icon: '🎭', cost: 360, cat: 'decor',
+    desc: 'Máscara decorativa inspirada nas artes e festivais tailandeses.', tag: '+charme', rep: 1.6,
+    zone: 'decor', style: 'thai'
+  },
   bench: {
     id: 'bench', name: 'Banco de espera', icon: '🪑', cost: 160, cat: 'special',
     desc: 'Um banco acolchoado para receber quem espera por mesa.', tag: '+charme', rep: 0.9,
@@ -328,7 +374,8 @@ const DEFAULT_MENU = { burger: true, pizza: true, salad: false, cake: false, cof
 const DEFAULT_MENU_BY_STYLE = {
   classic: DEFAULT_MENU,
   japanese: { ramen: true, yakitori: true },
-  french: { croissant: true, croque: true }
+  french: { croissant: true, croque: true },
+  thai: { padThai: true, tomYum: true }
 };
 const defaultMenuForStyle = (styleId) => DEFAULT_MENU_BY_STYLE[restaurantStyle(styleId).id] || DEFAULT_MENU;
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { envGroup } from './scene.js';
 import { MAT, makeMat, addBox, addCyl, addSphere, addCone, addMesh, HALO_MAT, mergeStaticByMaterial } from './mesh.js';
-import { menuBoardTex, artTexA, artTexB, artJpTexA, artJpTexB, artFrTexA, artFrTexB, floorTextureForStyle, kitchenTex, signTex, chalkTex, canvasTexture } from './textures.js';
+import { menuBoardTex, artTexA, artTexB, artJpTexA, artJpTexB, artFrTexA, artFrTexB, artThaiTexA, artThaiTexB, floorTextureForStyle, kitchenTex, signTex, chalkTex, canvasTexture } from './textures.js';
 import { rand, TABLE_SEATS, KITCHEN_DEPTH, KITCHEN_ROWS, COUNTER_STOOLS, restaurantStyle } from './config.js';
 
 function buildFloor(kitchenLevel = 0, styleId = 'classic') {
@@ -323,8 +323,8 @@ function buildCounter(kitchenLevel = 0, styleId = 'classic') {
   addCyl(clock, 0.04, 0.04, 0.05, 8, MAT.brass, 0, 0, 0.12).rotation.x = Math.PI / 2;
   // Framed art on the back wall, themed by the restaurant concept.
   const style = restaurantStyle(styleId);
-  const artA = style.id === 'japanese' ? artJpTexA : (style.id === 'french' ? artFrTexA : artTexA);
-  const artB = style.id === 'japanese' ? artJpTexB : (style.id === 'french' ? artFrTexB : artTexB);
+  const artA = style.id === 'japanese' ? artJpTexA : (style.id === 'french' ? artFrTexA : (style.id === 'thai' ? artThaiTexA : artTexA));
+  const artB = style.id === 'japanese' ? artJpTexB : (style.id === 'french' ? artFrTexB : (style.id === 'thai' ? artThaiTexB : artTexB));
   const artMatA = new THREE.MeshStandardMaterial({ map: artA, roughness: 0.85 });
   const artMatB = new THREE.MeshStandardMaterial({ map: artB, roughness: 0.85 });
   addBox(g, 1.6, 1.95, 0.08, MAT.woodDark, 9.4, 2.2, wallFace - 0.04);
@@ -392,6 +392,36 @@ function buildStyleDressing(styleId, kitchenLevel = 0) {
     }
   }
 
+  if (style.id === 'thai') {
+    // Golden festival lanterns frame the entrance.
+    const lanternMat = makeMat('#d8ad46', { emissive: '#a84a20', emissiveIntensity: 0.42, roughness: 0.72 });
+    for (const x of [-9.2, 9.2]) {
+      const lantern = new THREE.Group(); lantern.position.set(x, 2.25, 9.45); envGroup.add(lantern);
+      addCyl(lantern, 0.025, 0.025, 0.55, 6, MAT.brass, 0, 0.42, 0);
+      addCyl(lantern, 0.28, 0.28, 0.07, 12, MAT.red || MAT.terracotta, 0, 0.14, 0);
+      const body = addSphere(lantern, 0.34, lanternMat, 0, 0, 0, 14, { cast: false });
+      body.scale.set(0.9, 1.25, 0.9);
+      addCyl(lantern, 0.22, 0.22, 0.06, 12, MAT.terracotta, 0, -0.16, 0);
+      addCyl(lantern, 0.012, 0.012, 0.22, 5, MAT.brass, 0, -0.31, 0);
+    }
+
+    // A temple-inspired arch and lotus pond mark the threshold.
+    const red = makeMat('#7e3024', { roughness: 0.82 });
+    const gold = makeMat('#d5a83f', { roughness: 0.66, metalness: 0.12 });
+    for (const x of [-3.25, 3.25]) addBox(envGroup, 0.24, 2.62, 0.24, red, x, 1.31, 11.18);
+    addBox(envGroup, 6.74, 0.22, 0.28, gold, 0, 2.62, 11.18);
+    for (let i = 0; i < 5; i++) addBox(envGroup, 0.7, 0.08, 0.25, i % 2 ? gold : red, -2.1 + i * 1.05, 2.82, 11.18);
+
+    const pond = new THREE.Group(); pond.position.set(-8.8, 0.03, 7.2); envGroup.add(pond);
+    addCyl(pond, 1.05, 1.05, 0.12, 24, makeMat('#5a4b38'), 0, 0.06, 0);
+    addCyl(pond, 0.92, 0.92, 0.08, 24, makeMat('#5ba39a', { roughness: 0.25, metalness: 0.08 }), 0, 0.14, 0);
+    for (let i = 0; i < 4; i++) {
+      const lx = -0.5 + (i % 2) * 0.9, lz = -0.32 + Math.floor(i / 2) * 0.64;
+      addCyl(pond, 0.24, 0.24, 0.025, 12, makeMat('#7d9a43'), lx, 0.19, lz);
+      addSphere(pond, 0.09, makeMat(i % 2 ? '#ef98ae' : '#f4c1ce'), lx, 0.24, lz, 7, { cast: false });
+    }
+  }
+
   if (style.id === 'french') {
     // Striped bistro awning above the entrance.
     const red = makeMat('#a83a35', { roughness: 0.85 });
@@ -436,6 +466,23 @@ function buildStyleDressing(styleId, kitchenLevel = 0) {
 
 function buildStyleCounterDetails(styleId, parent, counterZ) {
   const style = restaurantStyle(styleId);
+  if (style.id === 'thai') {
+    // Mortar, curry pots and lotus cup details keep the counter distinctly Thai.
+    addCyl(parent, 0.28, 0.22, 0.18, 12, MAT.terracotta, 4.65, 1.12, counterZ);
+    addCyl(parent, 0.035, 0.035, 0.42, 6, MAT.woodDark, 4.72, 1.34, counterZ).rotation.z = -0.5;
+    for (let i = 0; i < 3; i++) {
+      addCyl(parent, 0.11, 0.11, 0.08, 10, i % 2 ? MAT.cream : makeMat('#d5a83f'),
+        -4.35 + i * 0.25, 1.08, counterZ);
+    }
+    const vase = new THREE.Group(); vase.position.set(-3.85, 1.04, counterZ); parent.add(vase);
+    addCyl(vase, 0.12, 0.18, 0.34, 10, makeMat('#4f7060'), 0, 0.17, 0);
+    for (let i = 0; i < 5; i++) {
+      const a = i * Math.PI * 2 / 5;
+      addSphere(vase, 0.09, makeMat(i % 2 ? '#ef98ae' : '#f4c1ce'),
+        Math.cos(a) * 0.16, 0.38 + (i % 2) * 0.04, Math.sin(a) * 0.16, 7, { cast: false });
+    }
+    return;
+  }
   if (style.id !== 'japanese') return;
   // Glass sushi case with a few pieces.
   const display = new THREE.Group();

@@ -94,7 +94,29 @@ const bistroTex = canvasTexture(512, 512, (ctx, w, h) => {
   }
   noiseOnCanvas(ctx, w, h, 900, 0.05);
 }, 6, 5.5);
-const FLOOR_TEXTURE_BY_STYLE = { checker: floorTex, tatami: tatamiTex, bistro: bistroTex };
+
+// Thai interiors use warm terracotta tiles with a lotus-inspired inlay.
+const thaiTex = canvasTexture(512, 512, (ctx, w, h) => {
+  const n = 6, s = w / n;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const px = x * s, py = y * s;
+    ctx.fillStyle = (x + y) % 2 === 0 ? '#b85f3d' : '#c9784a';
+    ctx.fillRect(px, py, s, s);
+    ctx.strokeStyle = 'rgba(82,38,28,.32)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(px + 2, py + 2, s - 4, s - 4);
+    ctx.strokeStyle = 'rgba(245,207,126,.42)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px + s / 2, py + s / 2, s * 0.26, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      ctx.beginPath(); ctx.arc(px + s / 2 + Math.cos(a) * s * 0.15,
+        py + s / 2 + Math.sin(a) * s * 0.15, s * 0.07, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  noiseOnCanvas(ctx, w, h, 1100, 0.05);
+}, 5, 4.6);
+const FLOOR_TEXTURE_BY_STYLE = { checker: floorTex, tatami: tatamiTex, bistro: bistroTex, thai: thaiTex };
 const floorTextureForStyle = (styleId) => {
   const style = restaurantStyle(styleId);
   return FLOOR_TEXTURE_BY_STYLE[style.floor] || floorTex;
@@ -385,6 +407,36 @@ const artFrTexB = canvasTexture(320, 256, (ctx, w, h) => {
   ctx.fillText(tr('BISTRÔ'), 160, 232);
 });
 
+// Thai art combines lotus flowers, temple gold and festive color.
+const artThaiTexA = canvasTexture(256, 320, (ctx, w, h) => {
+  ctx.fillStyle = '#47231d'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#d7ae4c';
+  for (let i = 0; i < 7; i++) {
+    const x = 128 + (i - 3) * 26;
+    ctx.beginPath(); ctx.moveTo(x, 270); ctx.lineTo(128 + (i - 3) * 12, 90); ctx.lineTo(x + 18, 270); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = '#b83c36'; ctx.fillRect(38, 272, 180, 18);
+  ctx.fillStyle = '#efb9cb';
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    ctx.beginPath(); ctx.ellipse(128 + Math.cos(a) * 42, 190 + Math.sin(a) * 42, 24, 44, a, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#f3d45a'; ctx.beginPath(); ctx.arc(128, 190, 22, 0, Math.PI * 2); ctx.fill();
+});
+const artThaiTexB = canvasTexture(320, 256, (ctx, w, h) => {
+  ctx.fillStyle = '#f1dfb8'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#b63b32'; ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.moveTo(28, 220); ctx.quadraticCurveTo(160, 100, 292, 220); ctx.stroke();
+  ctx.strokeStyle = '#d4a743'; ctx.lineWidth = 7;
+  for (let i = 0; i < 9; i++) {
+    const x = 38 + i * 30;
+    ctx.beginPath(); ctx.moveTo(x, 210); ctx.lineTo(x + 15, 155 - (i % 3) * 18); ctx.lineTo(x + 30, 210); ctx.stroke();
+  }
+  ctx.fillStyle = '#376c63';
+  ctx.beginPath(); ctx.arc(160, 72, 36, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f4d96a'; ctx.beginPath(); ctx.arc(160, 72, 18, 0, Math.PI * 2); ctx.fill();
+});
+
 
 /* Anisotropic filtering is one of the cheapest quality knobs to turn: quality
    mode uses 8x for crisp grazing angles, performance mode keeps just enough
@@ -399,8 +451,9 @@ function applyTextureQuality(mode) {
 }
 
 export {
-  canvasTexture, noiseOnCanvas, floorTex, tatamiTex, bistroTex, floorTextureForStyle,
+  canvasTexture, noiseOnCanvas, floorTex, tatamiTex, bistroTex, thaiTex, floorTextureForStyle,
   kitchenTex, woodTex, darkWoodTex, marbleTex,
   menuBoardTex, drawMenuBoard, artTexA, artTexB, artJpTexA, artJpTexB, artFrTexA, artFrTexB,
+  artThaiTexA, artThaiTexB,
   signTex, drawSign, chalkTex, redrawChalk, applyTextureQuality
 };
